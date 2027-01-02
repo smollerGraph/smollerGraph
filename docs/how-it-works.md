@@ -50,7 +50,7 @@ and a page has room for $n = \lfloor 4096 / s \rfloor$ records of $s$ bytes, whi
 embeddings. Record $i$ is found without a search (`RecordFile::PageOf` and `OffsetOf`).
 
 $$
-\text{page}(i) = 1 + \left\lfloor \frac{i}{n} \right\rfloor \qquad \text{offset}(i) = (i \bmod n)\, s
+\text{page}(i) = 1 + \left\lfloor \frac{i}{n} \right\rfloor \qquad \text{offset}(i) = (i \bmod n) \times s
 $$
 
 The relationships of a node are two chains, one of those that start at it and one of those that end at it, which lets a
@@ -152,7 +152,7 @@ neighbors keeps a vector of zeros.
 highest, after comparing the one asked about with all others. A vector of zeros has a similarity of 0 to the rest.
 
 $$
-\text{sim}(u, v) = \frac{E_u \cdot E_v}{\lVert E_u \rVert_2 \, \lVert E_v \rVert_2}
+\text{sim}(u, v) = \frac{E_u \cdot E_v}{\lVert E_u \rVert_2 \times \lVert E_v \rVert_2}
 $$
 
 ## Where to read more
